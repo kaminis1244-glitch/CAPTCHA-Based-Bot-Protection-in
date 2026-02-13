@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CAPTCHA Bot Protection Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .captcha-box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+    }
+
+    .captcha {
+      font-size: 26px;
+      letter-spacing: 4px;
+      font-weight: bold;
+      background: #e9ecef;
+      padding: 10px;
+      margin: 15px 0;
+      user-select: none;
+      border-radius: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .refresh {
+      background: #6c757d;
+    }
+
+    .refresh:hover {
+      background: #545b62;
+    }
+
+    .message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="captcha-box">
+  <h2>CAPTCHA Verification</h2>
+  <div class="captcha" id="captchaText"></div>
+
+  <input type="text" id="captchaInput" placeholder="Enter CAPTCHA">
+
+  <button onclick="validateCaptcha()">Verify</button>
+  <button class="refresh" onclick="generateCaptcha()">Refresh CAPTCHA</button>
+
+  <div class="message" id="resultMessage"></div>
+</div>
+
+<script>
+  let currentCaptcha = "";
+
+  function generateCaptcha() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+    currentCaptcha = "";
+
+    for (let i = 0; i < 6; i++) {
+      currentCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+
+    document.getElementById("captchaText").innerText = currentCaptcha;
+    document.getElementById("resultMessage").innerText = "";
+    document.getElementById("captchaInput").value = "";
+  }
+
+  function validateCaptcha() {
+    const userInput = document.getElementById("captchaInput").value;
+
+    if (userInput === currentCaptcha) {
+      document.getElementById("resultMessage").style.color = "green";
+      document.getElementById("resultMessage").innerText = "✔ CAPTCHA Verified (Human)";
+    } else {
+      document.getElementById("resultMessage").style.color = "red";
+      document.getElementById("resultMessage").innerText = "✖ Incorrect CAPTCHA";
+      generateCaptcha();
+    }
+  }
+
+  // Generate CAPTCHA on page load
+  generateCaptcha();
+</script>
+
+</body>
+</html>
